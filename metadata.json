@@ -1,0 +1,6 @@
+{
+  "name": "CRAVE — Restaurant Digital Experience",
+  "description": "Good food. Great mood. A bold, modern urban restaurant website, interactive digital menu, online ordering experience, and social media campaign showcase for CRAVE.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

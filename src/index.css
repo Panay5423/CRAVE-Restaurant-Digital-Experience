@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Barlow Condensed", "Impact", sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+
+  --color-charcoal: #111110;
+  --color-charcoal-surface: #191816;
+  --color-charcoal-elevated: #23211E;
+  --color-charcoal-border: #2E2B27;
+
+  --color-cream: #F6F2EB;
+  --color-cream-surface: #EDE7DC;
+  --color-cream-border: #D7CEC0;
+
+  --color-tomato: #D9381E;
+  --color-tomato-hover: #BF2E16;
+  --color-burnt: #C84B24;
+  --color-earth: #787064;
+  --color-earth-light: #A8A095;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #111110;
+    color: #F6F2EB;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #111110;
+    color: #F6F2EB;
+  }
+
+  ::selection {
+    background-color: #D9381E;
+    color: #F6F2EB;
+  }
+
+  /* Custom subtle editorial scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #111110;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #36322C;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #D9381E;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Balanced editorial headlines */
+.headline-balance {
+  text-wrap: balance;
+}
+
+/* Clean focus rings */
+:focus-visible {
+  outline: 2px solid #D9381E;
+  outline-offset: 2px;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Subtle horizontal marquee for editorial band */
+@keyframes crave-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: crave-marquee 30s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+}
